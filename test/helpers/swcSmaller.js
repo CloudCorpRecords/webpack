@@ -118,8 +118,7 @@ const SWC_SMALLER_BY_REASON = [
 		"swc turns guarded assignments into short-circuit expressions that combine with following statements or returns; webpack keeps their if statements to avoid emitted-bundle gzip regressions from that rewrite",
 		[
 			"swc minifier: fixture/projects/jquery/12/input.js",
-			"swc minifier: fixture/issues/firebase/dist/1/input.js",
-			"swc minifier: fixture/issues/vercel/006/input.js"
+			"swc minifier: fixture/issues/firebase/dist/1/input.js"
 		]
 	],
 	[

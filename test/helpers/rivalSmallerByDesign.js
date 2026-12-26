@@ -818,11 +818,6 @@ const BY_DESIGN = [
 		["swc minifier: fixture/issues/12565/if_plain_cons/input.js"]
 	],
 	[
-		"SWC_SMALLER",
-		"With compression defaults disabled, the printer preserves both instanceof statements even after a throwing in expression.",
-		["terser compress: comparing/dont_change_in_or_instanceof_expressions"]
-	],
-	[
 		"OXC_SMALLER",
 		"Only the short names differ. At equal raw size, the rival saves 1 gzip byte.",
 		[
@@ -1054,11 +1049,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"The last addition can invoke valueOf or throw if foo returns a Symbol. Calling foo alone skips that conversion.",
 		["terser compress: typeof/typeof_in_boolean_context"]
-	],
-	[
-		"SWC_SMALLER",
-		"The wrapper captures the imported functions and supplies their receiver. Calling the imports directly changes this and reads the current bindings.",
-		["swc minifier: fixture/next/66378/input.js"]
 	],
 	[
 		"SWC_SMALLER",
