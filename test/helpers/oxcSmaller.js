@@ -16,7 +16,10 @@ const OXC_SMALLER_BY_REASON = [
 	["oxc evaluates built-in calls and reads on literals at build time", []],
 	[
 		"oxc knows more expressions have no side effects and drops them when their value is unused, as oxc's `ecmascript/may_have_side_effects.rs` tests show",
-		["swc exec: issue_12400_class_decl_self_ref_in_unused_local"]
+		[
+			"swc exec: issue_12400_class_decl_self_ref_in_unused_local",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_call_expressions:14f36a4b"
+		]
 	],
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than oxc's",
@@ -98,7 +101,8 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
 			"swc minifier: fixture/next/31077/static/chunks/1606726a.10299989c08cb523/input.js",
 			"swc minifier: mangle/issue-6345/1/input.js",
-			"swc minifier: fixture/projects/yui/14/input.js"
+			"swc minifier: fixture/projects/yui/14/input.js",
+			"swc minifier: fixture/issues/12797/nested-constructor/input.js"
 		]
 	],
 	[
@@ -172,7 +176,8 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc prints an immediately called function as its statements or its value where webpack keeps the call",
 		[
 			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:37c77db7",
-			"terser compress: collapse_vars/optional_chain_call_argument_side_effect"
+			"terser compress: collapse_vars/optional_chain_call_argument_side_effect",
+			"swc minifier: fixture/issues/nested-iife-return-not-last/block/input.js"
 		]
 	],
 	[
@@ -250,6 +255,37 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: class-properties/mangle_class_properties_keep_quoted",
 			"terser compress: object/getter_setter",
 			"terser compress: properties/mangle_properties"
+		]
+	],
+	[
+		"oxc evaluates built-in calls and reads on literals at build time",
+		[
+			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:33f2c5d4",
+			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:6b077c8e"
+		]
+	],
+	[
+		"oxc folds a parameter's assignment into the following `for…in` right side; webpack keeps the assignment as a separate statement",
+		[
+			"oxc minifier: peephole/statement_fusion.rs:collapse_assignment_into_following_read:629d1700"
+		]
+	],
+	[
+		"oxc drops what nothing reads or what has no effect: unused variables, functions, parameters and pure expressions",
+		[
+			"swc minifier: fixture/issues/nested-spread-array/pure-call/input.js",
+			"swc minifier: fixture/issues/noop-sequence-calls/annotated/input.js"
+		]
+	],
+	[
+		"where a declaration goes: a `let`, `var` or function declaration placed earlier or later, or its first value assigned apart",
+		["swc minifier: fixture/issues/iife-loop-param-capture/input.js"]
+	],
+	[
+		"oxc's output is wrong: dropping an unused class, it keeps a computed key's `()=>C` reading the class's name, no longer defined, and loses the TypeError of extending a non-constructor",
+		[
+			"swc minifier: fixture/issues/12797/class-expression/input.js",
+			"swc minifier: fixture/issues/12797/class-expression-strict/input.js"
 		]
 	]
 ];

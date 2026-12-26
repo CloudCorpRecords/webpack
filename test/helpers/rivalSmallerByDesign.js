@@ -656,7 +656,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"Invalid heritage can throw before static initializers run. Replacing the class with calls also skips computed key coercion.",
-		["swc minifier: fixture/pr/11814_class_effect_order/input.js"]
+		["swc minifier: fixture/pr/11814/class_effect_order/input.js"]
 	],
 	[
 		"SWC_SMALLER",

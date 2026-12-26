@@ -41,7 +41,9 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/8173/input.js",
 			"swc minifier: fixture/issues/firebase-firestore/1/input.js",
 			"swc minifier: fixture/next/33458/static/chunks/pages/spread-be872e60d968a0f7/input.js",
-			"swc minifier: fixture/next/46887/input.js"
+			"swc minifier: fixture/next/46887/input.js",
+			"swc minifier: fixture/issues/12694/nested-destructuring/input.js",
+			"swc minifier: fixture/issues/nested-iife-return-not-last/block/input.js"
 		]
 	],
 	[
@@ -138,6 +140,50 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/2558/1/input.js",
 			"swc minifier: fixture/projects/yui/13/input.js"
 		]
+	],
+	[
+		"a second pass of webpack's own output closes it, which the one pass is still to do: `JS_PASSES=2` measures it",
+		["swc minifier: fixture/pr/12733/input.js"]
+	],
+	[
+		"swc drops an unused class whose heritage, computed keys or static initializers run code, keeping only that code, where webpack keeps the class",
+		[
+			"swc minifier: fixture/issues/12797/input.js",
+			"swc minifier: fixture/issues/12797/outer-context/input.js",
+			"swc minifier: fixture/issues/12797/runtime/input.js",
+			"swc minifier: fixture/issues/12797/sloppy-assign/input.js"
+		]
+	],
+	[
+		"swc drops what nothing reads or what has no effect: unused variables and destructuring, side-effect-free `new Map()` and pure calls, an empty constructor",
+		[
+			"swc minifier: fixture/issues/noop-sequence-calls/empty/input.js",
+			"swc minifier: fixture/issues/nested-spread-array/pure-call/input.js",
+			"swc minifier: fixture/pr/12816/pure/input.js"
+		]
+	],
+	[
+		"swc goes further than webpack on what swc's `fixture/issues` tests cover",
+		["swc minifier: fixture/issues/9460/side-effects/input.js"]
+	],
+	[
+		"swc goes further than webpack on what terser's `issue-281` tests cover",
+		["terser compress: issue-281/drop_fargs"]
+	],
+	[
+		"swc writes a variable's value at its one read and drops the variable, an alias of another binding or an assignment's value",
+		[
+			"swc minifier: fixture/import-live-bindings/stable-aliases/input.js",
+			"swc minifier: fixture/issues/iife-loop-param-capture/input.js"
+		]
+	],
+	[
+		"swc's output is wrong: dropping unused classes loses the TypeError of extending a non-constructor and the order of key effects",
+		["swc minifier: fixture/issues/12797/class-expression-strict/input.js"]
+	],
+	[
+		"webpack, as terser, parenthesizes a call a class extends, which `extends` reads bare",
+		["swc minifier: fixture/issues/12797/class-expression/input.js"]
 	]
 ];
 
