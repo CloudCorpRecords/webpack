@@ -1,5 +1,13 @@
 # webpack
 
+## 5.114.6
+
+### Patch Changes
+
+- Reduce JavaScript minifier scans and fold more calls and loops in one pass. (by [@aryanraj45](https://github.com/aryanraj45) in [#24641](https://github.com/webpack/webpack/pull/24641))
+
+  <!-- cspell:ignore aryanraj -->
+
 ## 5.114.5
 
 ### Patch Changes
