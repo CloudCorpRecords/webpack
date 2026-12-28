@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Reduce minified gzip size for quotes, guards and unread masked conditionals.
+Reduce minified gzip size for quotes, guards, unread masked conditionals and writes to redeclared parameters.
